@@ -1,0 +1,60 @@
+Smoke test: 2026-12-07T20:00:13Z
+ALB:        http://coalfire-sre-poc-alb-157971581.us-east-1.elb.amazonaws.com
+Management: 3.221.170.229
+ASG:        coalfire-sre-poc-app-e84f4282b9c217de5f3ad7678f
+
+--- Network
+10.1.0.0/16
+------------------------------------------------------------------------------------------
+|                                     DescribeSubnets                                    |
++------------+---------------+-------------------------------------------+---------------+
+|     AZ     |     CIDR      |                   Name                    |     Tier      |
++------------+---------------+-------------------------------------------+---------------+
+|  us-east-1a|  10.1.0.0/24  |  coalfire-sre-poc-management-us-east-1a   |  management   |
+|  us-east-1b|  10.1.1.0/24  |  coalfire-sre-poc-management-us-east-1b   |  management   |
+|  us-east-1a|  10.1.10.0/24 |  coalfire-sre-poc-application-us-east-1a  |  application  |
+|  us-east-1b|  10.1.11.0/24 |  coalfire-sre-poc-application-us-east-1b  |  application  |
+|  us-east-1a|  10.1.20.0/24 |  coalfire-sre-poc-backend-us-east-1a      |  backend      |
+|  us-east-1b|  10.1.21.0/24 |  coalfire-sre-poc-backend-us-east-1b      |  backend      |
++------------+---------------+-------------------------------------------+---------------+
+PASS  VPC CIDR is 10.1.0.0/16
+PASS  6 subnets (3 tiers x 2 AZs)
+
+--- ASG
+------------------------------------------
+|        DescribeAutoScalingGroups       |
++----------+---------------+------+------+
+|  Desired |  HealthCheck  | Max  | Min  |
++----------+---------------+------+------+
+|  2       |  ELB          |  6   |  2   |
++----------+---------------+------+------+
+-----------------------------------------------------------------------------
+|                             DescribeInstances                             |
++------------+-----------------------+--------------+-----------+-----------+
+|     AZ     |          Id           |  PrivateIp   | PublicIp  |   State   |
++------------+-----------------------+--------------+-----------+-----------+
+|  us-east-1b|  i-06577a4ef617fcc26  |  10.1.11.22  |  None     |  running  |
+|  us-east-1a|  i-024e892561869d9f6  |  10.1.10.110 |  None     |  running  |
++------------+-----------------------+--------------+-----------+-----------+
+-------------------------------------------------
+|           DescribeAutoScalingGroups           |
++---------+-----------------------+-------------+
+| Health  |          Id           |  Lifecycle  |
++---------+-----------------------+-------------+
+|  Healthy|  i-024e892561869d9f6  |  InService  |
+|  Healthy|  i-06577a4ef617fcc26  |  InService  |
++---------+-----------------------+-------------+
+PASS  ASG min=2 max=6
+PASS  App instances have no public IPs
+
+--- ALB / Apache
+   5 i-024e892561869d9f6
+   5 i-06577a4ef617fcc26
+PASS  ALB returns HTTP 200
+PASS  Response served by Apache
+
+--- Exposure
+PASS  Management SSH port reachable from this IP
+PASS  SSH management -> app instance (10.1.11.22)
+
+Result: 8 passed, 0 failed

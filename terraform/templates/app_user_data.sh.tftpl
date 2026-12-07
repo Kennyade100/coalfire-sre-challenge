@@ -1,0 +1,47 @@
+#!/bin/bash
+# Bootstraps an application instance: installs and starts Apache and publishes
+# a page that names the instance. Repeated requests through the ALB show the
+# load spreading across instances and AZs.
+set -euo pipefail
+exec > >(tee /var/log/user-data.log | logger -t user-data) 2>&1
+
+echo "Installing Apache..."
+dnf install -y httpd
+
+# IMDSv2 is enforced on the launch template, so request a session token first.
+TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+imds() {
+  curl -sS -H "X-aws-ec2-metadata-token: $${TOKEN}" "http://169.254.169.254/latest/meta-data/$1"
+}
+INSTANCE_ID=$(imds instance-id)
+AZ=$(imds placement/availability-zone)
+PRIVATE_IP=$(imds local-ipv4)
+
+cat > /var/www/html/index.html <<HTML
+<!DOCTYPE html>
+<html>
+<head><title>${project} - ${environment}</title></head>
+<body style="font-family: sans-serif; margin: 3em;">
+  <h1>${project} (${environment})</h1>
+  <p>Served by Apache on <strong>$${INSTANCE_ID}</strong></p>
+  <ul>
+    <li>Availability zone: $${AZ}</li>
+    <li>Private IP: $${PRIVATE_IP}</li>
+  </ul>
+</body>
+</html>
+HTML
+
+# Lightweight endpoint for the ALB health check, separate from the content page.
+echo "OK" > /var/www/html/health
+
+# Hide the Apache version from response headers and error pages.
+cat > /etc/httpd/conf.d/security.conf <<'CONF'
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+CONF
+
+systemctl enable --now httpd
+echo "Apache installed and running."

@@ -1,0 +1,31 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+tfplan.*
+terraform/*.log
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Real variable values (may contain IPs/emails). The example file is committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Keys
+*.pem
+id_*
+!id_*.pub
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

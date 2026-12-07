@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+
+aws_region  = "us-east-1"
+project     = "coalfire-sre"
+environment = "poc"
+
+# REQUIRED: your public IP as a /32. Find it with: curl -s https://checkip.amazonaws.com
+management_ingress_cidr = "203.0.113.10/32"
+
+# REQUIRED: the PUBLIC half of your SSH key, e.g. contents of ~/.ssh/id_ed25519.pub
+ssh_public_key = "ssh-ed25519 AAAA... you@laptop"
+
+# Optional: receive alarm notifications (confirm the subscription email AWS sends)
+# alarm_email = "oncall@example.com"

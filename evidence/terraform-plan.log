@@ -1,0 +1,1993 @@
+module.vpc.data.aws_partition.current[0]: Reading...
+module.logs_bucket.data.aws_caller_identity.current[0]: Reading...
+data.aws_availability_zones.available: Reading...
+module.logs_bucket.data.aws_iam_policy_document.deny_insecure_transport[0]: Reading...
+module.vpc.data.aws_caller_identity.current[0]: Reading...
+data.aws_ssm_parameter.al2023_ami: Reading...
+module.app_asg.data.aws_partition.current: Reading...
+module.management.data.aws_partition.current: Reading...
+module.app_asg.data.aws_partition.current: Read complete after 0s [id=aws]
+module.vpc.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.management.data.aws_partition.current: Read complete after 0s [id=aws]
+module.logs_bucket.data.aws_iam_policy_document.deny_insecure_transport[0]: Read complete after 0s [id=3967335170]
+module.vpc.data.aws_region.current[0]: Reading...
+module.vpc.data.aws_region.current[0]: Read complete after 0s [id=us-east-1]
+module.logs_bucket.data.aws_partition.current[0]: Reading...
+module.management.data.aws_ssm_parameter.this: Reading...
+module.logs_bucket.data.aws_iam_policy_document.lb_log_delivery[0]: Reading...
+module.logs_bucket.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.require_latest_tls[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.lb_log_delivery[0]: Read complete after 0s [id=240163541]
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Read complete after 0s [id=1021377347]
+module.logs_bucket.data.aws_iam_policy_document.require_latest_tls[0]: Read complete after 0s [id=3317678750]
+module.logs_bucket.data.aws_region.current[0]: Reading...
+module.logs_bucket.data.aws_region.current[0]: Read complete after 0s [id=us-east-1]
+module.management.data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.management.data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=1256122602]
+module.app_asg.data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.app_asg.data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=1256122602]
+module.logs_bucket.data.aws_iam_policy_document.elb_log_delivery[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.elb_log_delivery[0]: Read complete after 0s [id=24622863]
+module.logs_bucket.data.aws_caller_identity.current[0]: Read complete after 1s [id=866746939307]
+module.logs_bucket.data.aws_iam_policy_document.combined[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.combined[0]: Read complete after 0s [id=2972501960]
+module.vpc.data.aws_caller_identity.current[0]: Read complete after 1s [id=866746939307]
+data.aws_ssm_parameter.al2023_ami: Read complete after 2s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.management.data.aws_ssm_parameter.this: Read complete after 2s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_availability_zones.available: Read complete after 2s [id=us-east-1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_metric_alarm.alb_5xx will be created
+  + resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "ALB is returning 5xx errors (e.g. 502/503 when no target can serve the request)."
+      + alarm_name                            = "coalfire-sre-poc-alb-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + datapoints_to_alarm                   = 3
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_ELB_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 10
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.asg_at_max will be created
+  + resource "aws_cloudwatch_metric_alarm" "asg_at_max" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "ASG has scaled to its maximum (6) for 15 minutes and cannot add capacity. Investigate load or raise the max."
+      + alarm_name                            = "coalfire-sre-poc-app-asg-at-max-capacity"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "GroupInServiceInstances"
+      + namespace                             = "AWS/AutoScaling"
+      + ok_actions                            = (known after apply)
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 6
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.healthy_hosts_low will be created
+  + resource "aws_cloudwatch_metric_alarm" "healthy_hosts_low" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Fewer healthy app instances behind the ALB than the ASG minimum (2). Capacity or redundancy is degraded."
+      + alarm_name                            = "coalfire-sre-poc-app-healthy-hosts-below-min"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "HealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 2
+      + treat_missing_data                    = "breaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.management_instance_check will be created
+  + resource "aws_cloudwatch_metric_alarm" "management_instance_check" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Management host failed its EC2 instance status check; rebooting."
+      + alarm_name                            = "coalfire-sre-poc-management-instance-check-failed"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "StatusCheckFailed_Instance"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_cloudwatch_metric_alarm.management_system_check will be created
+  + resource "aws_cloudwatch_metric_alarm" "management_system_check" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Management host failed its EC2 system status check; triggering automatic recovery."
+      + alarm_name                            = "coalfire-sre-poc-management-system-check-failed"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "StatusCheckFailed_System"
+      + namespace                             = "AWS/EC2"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "missing"
+    }
+
+  # aws_cloudwatch_metric_alarm.target_5xx will be created
+  + resource "aws_cloudwatch_metric_alarm" "target_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "Apache on the app instances is returning 5xx errors."
+      + alarm_name                            = "coalfire-sre-poc-app-target-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + datapoints_to_alarm                   = 3
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 10
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "One or more app instances are failing ALB health checks (/health)."
+      + alarm_name                            = "coalfire-sre-poc-app-unhealthy-hosts"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "us-east-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_key_pair.operator will be created
+  + resource "aws_key_pair" "operator" {
+      + arn             = (known after apply)
+      + fingerprint     = (known after apply)
+      + id              = (known after apply)
+      + key_name        = (known after apply)
+      + key_name_prefix = "coalfire-sre-poc-operator-"
+      + key_pair_id     = (known after apply)
+      + key_type        = (known after apply)
+      + public_key      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDUtW9H2qNx7FFgROcso1gG5XXfNlO/re6sIiwpuZt04 coalfire-sre-poc"
+      + region          = "us-east-1"
+      + tags_all        = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+    }
+
+  # aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "ALB: HTTP from the internet, forwards only to the app tier"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "coalfire-sre-poc-alb-"
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-alb"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-alb"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.app will be created
+  + resource "aws_security_group" "app" {
+      + arn                    = (known after apply)
+      + description            = "App tier: HTTP from ALB, SSH from management host, nothing else"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "coalfire-sre-poc-app-"
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-app"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-app"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.management will be created
+  + resource "aws_security_group" "management" {
+      + arn                    = (known after apply)
+      + description            = "Management host: SSH from a single trusted CIDR only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "coalfire-sre-poc-mgmt-"
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-management"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-management"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_sns_topic.alarms will be created
+  + resource "aws_sns_topic" "alarms" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + maximum_message_size        = (known after apply)
+      + name                        = "coalfire-sre-poc-alarms"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP to application instances only"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_egress_rule.app_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS via NAT for package installs and the SSM agent"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_egress_rule.management_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "management_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS for OS updates and the SSM agent"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_egress_rule.management_ssh_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "management_ssh_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "SSH to application instances"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                      = 22
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP from allowed web clients"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.app_http_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_http_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from the ALB only"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.app_ssh_from_management will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_ssh_from_management" {
+      + arn                          = (known after apply)
+      + description                  = "SSH from the management host only"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                      = 22
+    }
+
+  # aws_vpc_security_group_ingress_rule.management_ssh will be created
+  + resource "aws_vpc_security_group_ingress_rule" "management_ssh" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "<operator-ip-redacted>/32"
+      + description            = "SSH from the trusted operator IP/network"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + to_port                = 22
+    }
+
+  # module.alb.data.aws_partition.current[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_partition" "current" {
+      + dns_suffix         = (known after apply)
+      + id                 = (known after apply)
+      + partition          = (known after apply)
+      + reverse_dns_prefix = (known after apply)
+    }
+
+  # module.alb.aws_lb.this[0] will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "coalfire-sre-poc-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags_all                                                     = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + access_logs {
+          + bucket  = (known after apply)
+          + enabled = true
+          + prefix  = "alb"
+        }
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.this["http"] will be created
+  + resource "aws_lb_listener" "this" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.this["app"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "30"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "coalfire-sre-poc-app"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 15
+          + matcher             = "200"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.app_asg.aws_autoscaling_group.idc[0] will be created
+  + resource "aws_autoscaling_group" "idc" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + default_instance_warmup          = 120
+      + desired_capacity                 = 2
+      + enabled_metrics                  = [
+          + "GroupDesiredCapacity",
+          + "GroupInServiceInstances",
+          + "GroupPendingInstances",
+          + "GroupTerminatingInstances",
+          + "GroupTotalInstances",
+        ]
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 300
+      + health_check_type                = "ELB"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 6
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = (known after apply)
+      + name_prefix                      = "coalfire-sre-poc-app-"
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "us-east-1"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + termination_policies             = []
+      + vpc_zone_identifier              = (known after apply)
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + instance_refresh {
+          + strategy = "Rolling"
+
+          + preferences {
+              + instance_warmup              = "120"
+              + max_healthy_percentage       = 100
+              + min_healthy_percentage       = 50
+              + scale_in_protected_instances = "Ignore"
+              + skip_matching                = false
+              + standby_instances            = "Ignore"
+            }
+        }
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "coalfire-sre-poc-app"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # module.app_asg.aws_autoscaling_policy.this["cpu-target-tracking"] will be created
+  + resource "aws_autoscaling_policy" "this" {
+      + arn                       = (known after apply)
+      + autoscaling_group_name    = (known after apply)
+      + enabled                   = true
+      + estimated_instance_warmup = 120
+      + id                        = (known after apply)
+      + metric_aggregation_type   = (known after apply)
+      + name                      = "cpu-target-tracking"
+      + policy_type               = "TargetTrackingScaling"
+      + region                    = "us-east-1"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 50
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+  # module.app_asg.aws_autoscaling_traffic_source_attachment.this["alb"] will be created
+  + resource "aws_autoscaling_traffic_source_attachment" "this" {
+      + autoscaling_group_name = (known after apply)
+      + id                     = (known after apply)
+      + region                 = "us-east-1"
+
+      + traffic_source {
+          + identifier = (known after apply)
+          + type       = "elbv2"
+        }
+    }
+
+  # module.app_asg.aws_iam_instance_profile.this[0] will be created
+  + resource "aws_iam_instance_profile" "this" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = (known after apply)
+      + name_prefix = "coalfire-sre-poc-app-"
+      + path        = "/"
+      + role        = (known after apply)
+      + tags_all    = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.app_asg.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                      + Sid       = "EC2AssumeRole"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "App instance role (SSM Session Manager)"
+      + force_detach_policies = true
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = (known after apply)
+      + name_prefix           = "coalfire-sre-poc-app-"
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.app_asg.aws_iam_role_policy_attachment.this["ssm"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = (known after apply)
+    }
+
+  # module.app_asg.aws_launch_template.this[0] will be created
+  + resource "aws_launch_template" "this" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + description            = "Amazon Linux 2023 + Apache"
+      + id                     = (known after apply)
+      + image_id               = "ami-03131b864b200af53"
+      + instance_type          = "t2.micro"
+      + key_name               = (known after apply)
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "coalfire-sre-poc-app-"
+      + region                 = "us-east-1"
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + update_default_version = true
+      + user_data              = "IyEvYmluL2Jhc2gKIyBCb290c3RyYXBzIGFuIGFwcGxpY2F0aW9uIGluc3RhbmNlOiBpbnN0YWxscyBhbmQgc3RhcnRzIEFwYWNoZSBhbmQgcHVibGlzaGVzCiMgYSBwYWdlIHRoYXQgbmFtZXMgdGhlIGluc3RhbmNlLiBSZXBlYXRlZCByZXF1ZXN0cyB0aHJvdWdoIHRoZSBBTEIgc2hvdyB0aGUKIyBsb2FkIHNwcmVhZGluZyBhY3Jvc3MgaW5zdGFuY2VzIGFuZCBBWnMuCnNldCAtZXVvIHBpcGVmYWlsCmV4ZWMgPiA+KHRlZSAvdmFyL2xvZy91c2VyLWRhdGEubG9nIHwgbG9nZ2VyIC10IHVzZXItZGF0YSkgMj4mMQoKZWNobyAiSW5zdGFsbGluZyBBcGFjaGUuLi4iCmRuZiBpbnN0YWxsIC15IGh0dHBkCgojIElNRFN2MiBpcyBlbmZvcmNlZCBvbiB0aGUgbGF1bmNoIHRlbXBsYXRlLCBzbyByZXF1ZXN0IGEgc2Vzc2lvbiB0b2tlbiBmaXJzdC4KVE9LRU49JChjdXJsIC1zUyAtWCBQVVQgImh0dHA6Ly8xNjkuMjU0LjE2OS4yNTQvbGF0ZXN0L2FwaS90b2tlbiIgXAogIC1IICJYLWF3cy1lYzItbWV0YWRhdGEtdG9rZW4tdHRsLXNlY29uZHM6IDMwMCIpCmltZHMoKSB7CiAgY3VybCAtc1MgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJHtUT0tFTn0iICJodHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdC9tZXRhLWRhdGEvJDEiCn0KSU5TVEFOQ0VfSUQ9JChpbWRzIGluc3RhbmNlLWlkKQpBWj0kKGltZHMgcGxhY2VtZW50L2F2YWlsYWJpbGl0eS16b25lKQpQUklWQVRFX0lQPSQoaW1kcyBsb2NhbC1pcHY0KQoKY2F0ID4gL3Zhci93d3cvaHRtbC9pbmRleC5odG1sIDw8SFRNTAo8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPjx0aXRsZT5jb2FsZmlyZS1zcmUgLSBwb2M8L3RpdGxlPjwvaGVhZD4KPGJvZHkgc3R5bGU9ImZvbnQtZmFtaWx5OiBzYW5zLXNlcmlmOyBtYXJnaW46IDNlbTsiPgogIDxoMT5jb2FsZmlyZS1zcmUgKHBvYyk8L2gxPgogIDxwPlNlcnZlZCBieSBBcGFjaGUgb24gPHN0cm9uZz4ke0lOU1RBTkNFX0lEfTwvc3Ryb25nPjwvcD4KICA8dWw+CiAgICA8bGk+QXZhaWxhYmlsaXR5IHpvbmU6ICR7QVp9PC9saT4KICAgIDxsaT5Qcml2YXRlIElQOiAke1BSSVZBVEVfSVB9PC9saT4KICA8L3VsPgo8L2JvZHk+CjwvaHRtbD4KSFRNTAoKIyBMaWdodHdlaWdodCBlbmRwb2ludCBmb3IgdGhlIEFMQiBoZWFsdGggY2hlY2ssIHNlcGFyYXRlIGZyb20gdGhlIGNvbnRlbnQgcGFnZS4KZWNobyAiT0siID4gL3Zhci93d3cvaHRtbC9oZWFsdGgKCiMgSGlkZSB0aGUgQXBhY2hlIHZlcnNpb24gZnJvbSByZXNwb25zZSBoZWFkZXJzIGFuZCBlcnJvciBwYWdlcy4KY2F0ID4gL2V0Yy9odHRwZC9jb25mLmQvc2VjdXJpdHkuY29uZiA8PCdDT05GJwpTZXJ2ZXJUb2tlbnMgUHJvZApTZXJ2ZXJTaWduYXR1cmUgT2ZmClRyYWNlRW5hYmxlIE9mZgpDT05GCgpzeXN0ZW1jdGwgZW5hYmxlIC0tbm93IGh0dHBkCmVjaG8gIkFwYWNoZSBpbnN0YWxsZWQgYW5kIHJ1bm5pbmcuIgo="
+      + vpc_security_group_ids = (known after apply)
+
+      + block_device_mappings {
+          + device_name = "/dev/xvda"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 8
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + monitoring {
+          + enabled = true
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Environment" = "poc"
+              + "ManagedBy"   = "terraform"
+              + "Project"     = "coalfire-sre"
+              + "Repository"  = "coalfire-sre-challenge"
+              + "Tier"        = "application"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Environment" = "poc"
+              + "ManagedBy"   = "terraform"
+              + "Name"        = "coalfire-sre-poc-app"
+              + "Project"     = "coalfire-sre"
+              + "Repository"  = "coalfire-sre-challenge"
+            }
+        }
+    }
+
+  # module.logs_bucket.aws_s3_bucket.this[0] will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = "coalfire-sre-poc-alb-logs-"
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = false
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.logs_bucket.aws_s3_bucket_lifecycle_configuration.this[0] will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "us-east-1"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "alb-logs-retention"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + expiration {
+              + days                         = 90
+              + expired_object_delete_marker = false
+            }
+
+          + filter {
+              + prefix = "alb/"
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 90
+            }
+        }
+    }
+
+  # module.logs_bucket.aws_s3_bucket_ownership_controls.this[0] will be created
+  + resource "aws_s3_bucket_ownership_controls" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+  # module.logs_bucket.aws_s3_bucket_policy.this[0] will be created
+  + resource "aws_s3_bucket_policy" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "us-east-1"
+    }
+
+  # module.logs_bucket.aws_s3_bucket_public_access_block.this[0] will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+      + skip_destroy            = true
+    }
+
+  # module.logs_bucket.aws_s3_bucket_server_side_encryption_configuration.this[0] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # module.logs_bucket.aws_s3_bucket_versioning.this[0] will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.management.aws_iam_instance_profile.this[0] will be created
+  + resource "aws_iam_instance_profile" "this" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = (known after apply)
+      + name_prefix = "coalfire-sre-poc-management-"
+      + path        = "/"
+      + role        = (known after apply)
+      + tags_all    = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.management.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                      + Sid       = "EC2AssumeRole"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Management host role (SSM Session Manager)"
+      + force_detach_policies = true
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = (known after apply)
+      + name_prefix           = "coalfire-sre-poc-management-"
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.management.aws_iam_role_policy_attachment.this["ssm"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = (known after apply)
+    }
+
+  # module.management.aws_instance.ignore_ami[0] will be created
+  + resource "aws_instance" "ignore_ami" {
+      + ami                                  = "ami-03131b864b200af53"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t2.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "coalfire-sre-poc-management"
+        }
+      + tags_all                             = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-management"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + volume_tags                          = {
+          + "Name" = "coalfire-sre-poc-management"
+        }
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + credit_specification {}
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options {
+          + enabled = (known after apply)
+        }
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "vpc_flow_log_cloudwatch" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "AWSVPCFlowLogsPushToCloudWatch"
+        }
+      + statement {
+          + actions   = [
+              + "logs:DescribeLogGroups",
+              + "logs:DescribeLogStreams",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "AWSVPCFlowLogsDescribeCloudWatchLogGroups"
+        }
+    }
+
+  # module.vpc.aws_cloudwatch_log_group.flow_log[0] will be created
+  + resource "aws_cloudwatch_log_group" "flow_log" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = (known after apply)
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 30
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be created
+  + resource "aws_default_network_acl" "this" {
+      + arn                    = (known after apply)
+      + default_network_acl_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-default"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-default"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+
+      + egress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + egress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+
+      + ingress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + ingress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be created
+  + resource "aws_default_route_table" "default" {
+      + arn                    = (known after apply)
+      + default_route_table_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + route                  = (known after apply)
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-default"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-default"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be created
+  + resource "aws_default_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "coalfire-sre-poc-default"
+        }
+      + tags_all               = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-default"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-1"
+      + tags                 = {
+          + "Name" = "coalfire-sre-poc-us-east-1a"
+        }
+      + tags_all             = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-us-east-1a"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+    }
+
+  # module.vpc.aws_flow_log.this[0] will be created
+  + resource "aws_flow_log" "this" {
+      + arn                      = (known after apply)
+      + iam_role_arn             = (known after apply)
+      + id                       = (known after apply)
+      + log_destination          = (known after apply)
+      + log_destination_type     = "cloud-watch-logs"
+      + log_format               = (known after apply)
+      + max_aggregation_interval = 60
+      + region                   = "us-east-1"
+      + tags_all                 = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + traffic_type             = "ALL"
+      + vpc_id                   = (known after apply)
+    }
+
+  # module.vpc.aws_iam_policy.vpc_flow_log_cloudwatch[0] will be created
+  + resource "aws_iam_policy" "vpc_flow_log_cloudwatch" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = (known after apply)
+      + name_prefix      = "vpc-flow-log-to-cloudwatch-"
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+    }
+
+  # module.vpc.aws_iam_role.vpc_flow_log_cloudwatch[0] will be created
+  + resource "aws_iam_role" "vpc_flow_log_cloudwatch" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                      + Sid       = "AWSVPCFlowLogsAssumeRole"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = (known after apply)
+      + name_prefix           = "vpc-flow-log-role-"
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.vpc.aws_iam_role_policy_attachment.vpc_flow_log_cloudwatch[0] will be created
+  + resource "aws_iam_role_policy_attachment" "vpc_flow_log_cloudwatch" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "coalfire-sre-poc"
+        }
+      + tags_all = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-east-1"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "coalfire-sre-poc-us-east-1a"
+        }
+      + tags_all                           = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-us-east-1a"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be created
+  + resource "aws_route" "private_nat_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be created
+  + resource "aws_route" "public_internet_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route_table.intra[0] will be created
+  + resource "aws_route_table" "intra" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "coalfire-sre-poc-backend"
+        }
+      + tags_all         = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-backend"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "coalfire-sre-poc-application"
+        }
+      + tags_all         = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-application"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public[0] will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "coalfire-sre-poc-management"
+        }
+      + tags_all         = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-management"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.intra[0] will be created
+  + resource "aws_route_table_association" "intra" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.intra[1] will be created
+  + resource "aws_route_table_association" "intra" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.intra[0] will be created
+  + resource "aws_subnet" "intra" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-backend-us-east-1a"
+          + "Tier" = "backend"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-backend-us-east-1a"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "backend"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.intra[1] will be created
+  + resource "aws_subnet" "intra" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-backend-us-east-1b"
+          + "Tier" = "backend"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-backend-us-east-1b"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "backend"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-application-us-east-1a"
+          + "Tier" = "application"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-application-us-east-1a"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "application"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-application-us-east-1b"
+          + "Tier" = "application"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-application-us-east-1b"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "application"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-management-us-east-1a"
+          + "Tier" = "management"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-management-us-east-1a"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "management"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.1.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "coalfire-sre-poc-management-us-east-1b"
+          + "Tier" = "management"
+        }
+      + tags_all                                       = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc-management-us-east-1b"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+          + "Tier"        = "management"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.1.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Name" = "coalfire-sre-poc"
+        }
+      + tags_all                             = {
+          + "Environment" = "poc"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "coalfire-sre-poc"
+          + "Project"     = "coalfire-sre"
+          + "Repository"  = "coalfire-sre-challenge"
+        }
+    }
+
+Plan: 70 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alarm_topic_arn          = (known after apply)
+  + alb_dns_name             = (known after apply)
+  + alb_logs_bucket          = (known after apply)
+  + alb_url                  = (known after apply)
+  + ami_id                   = "ami-03131b864b200af53"
+  + app_ssh_command_template = (known after apply)
+  + asg_name                 = (known after apply)
+  + availability_zones       = [
+      + "us-east-1a",
+      + "us-east-1b",
+    ]
+  + management_instance_id   = (known after apply)
+  + management_public_ip     = (known after apply)
+  + management_ssh_command   = (known after apply)
+  + security_group_ids       = {
+      + alb        = (known after apply)
+      + app        = (known after apply)
+      + management = (known after apply)
+    }
+  + subnet_cidrs             = {
+      + application = [
+          + "10.1.10.0/24",
+          + "10.1.11.0/24",
+        ]
+      + backend     = [
+          + "10.1.20.0/24",
+          + "10.1.21.0/24",
+        ]
+      + management  = [
+          + "10.1.0.0/24",
+          + "10.1.1.0/24",
+        ]
+    }
+  + subnet_ids               = {
+      + application = [
+          + (known after apply),
+          + (known after apply),
+        ]
+      + backend     = [
+          + (known after apply),
+          + (known after apply),
+        ]
+      + management  = [
+          + (known after apply),
+          + (known after apply),
+        ]
+    }
+  + vpc_cidr_block           = "10.1.0.0/16"
+  + vpc_id                   = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

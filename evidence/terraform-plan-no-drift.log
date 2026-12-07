@@ -1,0 +1,117 @@
+data.aws_availability_zones.available: Reading...
+module.management.data.aws_ssm_parameter.this: Reading...
+module.logs_bucket.data.aws_caller_identity.current[0]: Reading...
+module.vpc.data.aws_region.current[0]: Reading...
+module.app_asg.data.aws_partition.current: Reading...
+module.vpc.data.aws_partition.current[0]: Reading...
+module.vpc.data.aws_caller_identity.current[0]: Reading...
+aws_key_pair.operator: Refreshing state... [id=coalfire-sre-poc-operator-888719c95cd64cbf3484e2526c]
+aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:us-east-1:866746939307:coalfire-sre-poc-alarms]
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0924867f088c4f401]
+module.app_asg.data.aws_partition.current: Read complete after 0s [id=aws]
+module.vpc.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.vpc.data.aws_region.current[0]: Read complete after 0s [id=us-east-1]
+module.logs_bucket.data.aws_region.current[0]: Reading...
+data.aws_ssm_parameter.al2023_ami: Reading...
+module.logs_bucket.data.aws_region.current[0]: Read complete after 0s [id=us-east-1]
+module.management.data.aws_partition.current: Reading...
+module.management.data.aws_partition.current: Read complete after 0s [id=aws]
+module.logs_bucket.aws_s3_bucket.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.logs_bucket.data.aws_iam_policy_document.deny_insecure_transport[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.deny_insecure_transport[0]: Read complete after 0s [id=3967335170]
+module.logs_bucket.data.aws_iam_policy_document.require_latest_tls[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.require_latest_tls[0]: Read complete after 0s [id=3317678750]
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Reading...
+module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role[0]: Read complete after 0s [id=1021377347]
+module.logs_bucket.data.aws_iam_policy_document.lb_log_delivery[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.lb_log_delivery[0]: Read complete after 0s [id=240163541]
+module.logs_bucket.data.aws_partition.current[0]: Reading...
+module.logs_bucket.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.app_asg.data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.app_asg.data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=1256122602]
+module.management.data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.management.data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=1256122602]
+module.vpc.aws_iam_role.vpc_flow_log_cloudwatch[0]: Refreshing state... [id=vpc-flow-log-role-871ec0b70aeeb6163e040cb9e9]
+module.vpc.data.aws_caller_identity.current[0]: Read complete after 0s [id=866746939307]
+module.app_asg.aws_iam_role.this[0]: Refreshing state... [id=coalfire-sre-poc-app-9666b5f43a2157eceb0e1c4502]
+module.logs_bucket.data.aws_caller_identity.current[0]: Read complete after 0s [id=866746939307]
+module.management.aws_iam_role.this[0]: Refreshing state... [id=coalfire-sre-poc-management-ce8fd5435a38920931516c9675]
+module.logs_bucket.data.aws_iam_policy_document.elb_log_delivery[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.elb_log_delivery[0]: Read complete after 0s [id=24622863]
+module.logs_bucket.data.aws_iam_policy_document.combined[0]: Reading...
+module.logs_bucket.data.aws_iam_policy_document.combined[0]: Read complete after 0s [id=2972501960]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ssm_parameter.al2023_ami: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.management.data.aws_ssm_parameter.this: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.app_asg.aws_iam_role_policy_attachment.this["ssm"]: Refreshing state... [id=coalfire-sre-poc-app-9666b5f43a2157eceb0e1c4502/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.app_asg.aws_iam_instance_profile.this[0]: Refreshing state... [id=coalfire-sre-poc-app-b99be07df91830b688820995d9]
+module.management.aws_iam_instance_profile.this[0]: Refreshing state... [id=coalfire-sre-poc-management-8a132488e64d257bb625490204]
+module.management.aws_iam_role_policy_attachment.this["ssm"]: Refreshing state... [id=coalfire-sre-poc-management-ce8fd5435a38920931516c9675/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-02cae847fa87bf7dd]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02ef4dee5dc451d86]
+module.vpc.aws_route_table.intra[0]: Refreshing state... [id=rtb-024fe7b0685e0146f]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0a42977ab7c60aada]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-050d7039e7e350298]
+aws_security_group.app: Refreshing state... [id=sg-00a959c67ac8c7111]
+aws_security_group.management: Refreshing state... [id=sg-0eb3ffd154f296720]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0fd991ae7a5fb96ec]
+aws_security_group.alb: Refreshing state... [id=sg-00d16a85e13148b07]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-044ba1d40405dd7d9]
+module.vpc.aws_subnet.intra[0]: Refreshing state... [id=subnet-073c70ccb33d21155]
+module.vpc.aws_subnet.intra[1]: Refreshing state... [id=subnet-0ff4238ec584c5299]
+module.vpc.aws_cloudwatch_log_group.flow_log[0]: Refreshing state... [id=/aws/vpc-flow-log/vpc-0924867f088c4f401]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0c7ffaa6e9d3dc25f]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-06116a878a403e317]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-09dd1c67cf7aaa80d]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0659b25a4e28f7f45]
+aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-02d7fe716eea29195]
+aws_vpc_security_group_egress_rule.management_ssh_to_app: Refreshing state... [id=sgr-0592d8f23f602ba57]
+aws_vpc_security_group_ingress_rule.management_ssh: Refreshing state... [id=sgr-0866246d49d456cb4]
+aws_vpc_security_group_egress_rule.management_https: Refreshing state... [id=sgr-051859dc75a377746]
+aws_vpc_security_group_ingress_rule.app_ssh_from_management: Refreshing state... [id=sgr-0d592b2f63bf1f420]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0fd991ae7a5fb96ec1080289494]
+module.vpc.aws_eip.nat[0]: Refreshing state... [id=eipalloc-07b17bd9e0fbaed45]
+aws_vpc_security_group_ingress_rule.app_http_from_alb: Refreshing state... [id=sgr-0f666ffe77e88ea85]
+aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-000863a7e28c4a9b2]
+aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-0cb0c633a22766c02]
+module.app_asg.aws_launch_template.this[0]: Refreshing state... [id=lt-0dcb3b328f6126887]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0ae4ffd080dfccf1f]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-060f30f550a56b0c2]
+module.vpc.aws_route_table_association.intra[1]: Refreshing state... [id=rtbassoc-03538c2f052c44521]
+module.vpc.aws_route_table_association.intra[0]: Refreshing state... [id=rtbassoc-001a22def9ebd3eee]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0321e01cdbec818bf]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0874df764dfe12d6b]
+module.management.aws_instance.ignore_ami[0]: Refreshing state... [id=i-07d3f3728e3807e18]
+module.app_asg.aws_autoscaling_group.idc[0]: Refreshing state... [id=coalfire-sre-poc-app-e84f4282b9c217de5f3ad7678f]
+module.vpc.aws_nat_gateway.this[0]: Refreshing state... [id=nat-07bb1c97d901f7e12]
+module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch[0]: Reading...
+module.vpc.aws_flow_log.this[0]: Refreshing state... [id=fl-0beb676fdfd6ec893]
+module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch[0]: Read complete after 0s [id=2629736905]
+module.vpc.aws_iam_policy.vpc_flow_log_cloudwatch[0]: Refreshing state... [id=arn:aws:iam::866746939307:policy/vpc-flow-log-to-cloudwatch-f4b389a56f5f80c9ef0c10daa0]
+module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-0a42977ab7c60aada1080289494]
+module.vpc.aws_iam_role_policy_attachment.vpc_flow_log_cloudwatch[0]: Refreshing state... [id=vpc-flow-log-role-871ec0b70aeeb6163e040cb9e9/arn:aws:iam::866746939307:policy/vpc-flow-log-to-cloudwatch-f4b389a56f5f80c9ef0c10daa0]
+module.logs_bucket.aws_s3_bucket_versioning.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.logs_bucket.aws_s3_bucket_server_side_encryption_configuration.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.logs_bucket.aws_s3_bucket_public_access_block.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.app_asg.aws_autoscaling_policy.this["cpu-target-tracking"]: Refreshing state... [id=cpu-target-tracking]
+aws_cloudwatch_metric_alarm.asg_at_max: Refreshing state... [id=coalfire-sre-poc-app-asg-at-max-capacity]
+module.logs_bucket.aws_s3_bucket_policy.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.logs_bucket.aws_s3_bucket_ownership_controls.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.logs_bucket.aws_s3_bucket_lifecycle_configuration.this[0]: Refreshing state... [id=coalfire-sre-poc-alb-logs-d884c01aa0a532a138157df26d]
+module.alb.data.aws_partition.current[0]: Reading...
+module.alb.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.alb.aws_lb.this[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:866746939307:loadbalancer/app/coalfire-sre-poc-alb/e99c8f0832759de4]
+module.alb.aws_lb_target_group.this["app"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:866746939307:targetgroup/coalfire-sre-poc-app/6b36f144ecf9e4c1]
+aws_cloudwatch_metric_alarm.management_system_check: Refreshing state... [id=coalfire-sre-poc-management-system-check-failed]
+aws_cloudwatch_metric_alarm.management_instance_check: Refreshing state... [id=coalfire-sre-poc-management-instance-check-failed]
+module.app_asg.aws_autoscaling_traffic_source_attachment.this["alb"]: Refreshing state... [id=coalfire-sre-poc-app-e84f4282b9c217de5f3ad7678f,elbv2,arn:aws:elasticloadbalancing:us-east-1:866746939307:targetgroup/coalfire-sre-poc-app/6b36f144ecf9e4c1]
+aws_cloudwatch_metric_alarm.alb_5xx: Refreshing state... [id=coalfire-sre-poc-alb-5xx]
+aws_cloudwatch_metric_alarm.healthy_hosts_low: Refreshing state... [id=coalfire-sre-poc-app-healthy-hosts-below-min]
+aws_cloudwatch_metric_alarm.unhealthy_hosts: Refreshing state... [id=coalfire-sre-poc-app-unhealthy-hosts]
+aws_cloudwatch_metric_alarm.target_5xx: Refreshing state... [id=coalfire-sre-poc-app-target-5xx]
+module.alb.aws_lb_listener.this["http"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:866746939307:listener/app/coalfire-sre-poc-alb/e99c8f0832759de4/0bc50ce73d820ce7]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

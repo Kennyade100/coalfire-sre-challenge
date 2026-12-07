@@ -1,0 +1,49 @@
+%% Architecture diagram source (Mermaid). Rendered inline in README.md.
+flowchart TB
+  user(["Internet users"])
+  operator(["Operator<br/>(single trusted IP)"])
+
+  subgraph aws["AWS region (us-east-1)"]
+    subgraph vpc["VPC 10.1.0.0/16"]
+      igw["Internet Gateway"]
+
+      subgraph azA["AZ a"]
+        mgmtA["Management subnet<br/>10.1.0.0/24 (public)"]
+        appA["Application subnet<br/>10.1.10.0/24 (private)"]
+        beA["Backend subnet<br/>10.1.20.0/24 (isolated)"]
+      end
+
+      subgraph azB["AZ b"]
+        mgmtB["Management subnet<br/>10.1.1.0/24 (public)"]
+        appB["Application subnet<br/>10.1.11.0/24 (private)"]
+        beB["Backend subnet<br/>10.1.21.0/24 (isolated)"]
+      end
+
+      alb{{"Application Load Balancer<br/>HTTP :80<br/>nodes in management subnets"}}
+      nat["NAT Gateway<br/>(mgmt subnet AZ a)"]
+      bastion["Management EC2<br/>t2.micro, AL2023<br/>public IP"]
+      asg[["Auto Scaling Group<br/>t2.micro x 2-6, AL2023 + Apache<br/>spans both application subnets"]]
+    end
+
+    s3[("S3: ALB access logs<br/>versioned, encrypted, TLS-only")]
+    cw["CloudWatch alarms<br/>+ VPC flow logs"]
+    sns["SNS alarm topic"]
+  end
+
+  user -- "HTTP :80" --> igw --> alb
+  alb -- "HTTP :80<br/>(SG: from ALB SG only)" --> asg
+  operator -- "SSH :22<br/>(SG: from operator /32 only)" --> igw --> bastion
+  bastion -- "SSH :22<br/>(SG: from mgmt SG only)" --> asg
+  asg -. "egress HTTPS<br/>(dnf, SSM)" .-> nat --> igw
+
+  bastion --- mgmtA
+  asg --- appA
+  asg --- appB
+  alb --- mgmtA
+  alb --- mgmtB
+
+  alb -. "access logs" .-> s3
+  alb -. metrics .-> cw
+  asg -. metrics .-> cw
+  cw -- alarms --> sns
+  cw -. "auto-recover / reboot" .-> bastion
